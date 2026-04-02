@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface-900 text-gray-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-600/50 rounded-full;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+  }
+
+  .glass-card-light {
+    @apply bg-white/80 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-xl;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 
+           text-white font-semibold rounded-xl transition-all duration-300 
+           shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40
+           hover:scale-[1.02] active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 
+           text-white font-semibold rounded-xl transition-all duration-300 
+           shadow-lg shadow-red-500/25 hover:shadow-red-500/40
+           hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply px-6 py-3 bg-gradient-to-r from-accent-600 to-accent-500 hover:from-accent-500 hover:to-accent-400 
+           text-white font-semibold rounded-xl transition-all duration-300 
+           shadow-lg shadow-accent-500/25 hover:shadow-accent-500/40
+           hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 
+           text-gray-300 font-medium rounded-xl transition-all duration-300
+           hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl
+           text-gray-100 placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50
+           transition-all duration-300;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+           bg-accent-500/20 text-accent-400 border border-accent-500/30;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+           bg-amber-500/20 text-amber-400 border border-amber-500/30;
+  }
+
+  .badge-error {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+           bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+           bg-primary-500/20 text-primary-400 border border-primary-500/30;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-400 via-purple-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  .page-container {
+    @apply min-h-screen bg-gradient-to-br from-surface-900 via-surface-800 to-primary-950;
+  }
+}
+
+/* QR Scanner overlay styles */
+#qr-reader {
+  border: none !important;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+#qr-reader video {
+  border-radius: 1rem;
+}
+
+#qr-reader__scan_region {
+  min-height: 250px;
+}
+
+#qr-reader__dashboard {
+  padding: 10px !important;
+}
+
+#qr-reader__dashboard button {
+  @apply btn-primary !important;
+  margin: 5px;
+}
+
+/* Animated gradient background */
+.animated-bg {
+  background: linear-gradient(-45deg, #1e1b4b, #0f172a, #312e81, #020617);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* QR code pulse animation */
+.qr-glow {
+  animation: qrGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes qrGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3)); }
+  100% { filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.6)); }
+}
